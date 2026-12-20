@@ -1,64 +1,83 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARSENE ★ Player Persona Paling Sepuh</title>
-  <meta name="description"
-    content="Web khusus pemujaan untuk Arsene, sang player Persona paling gacor dan paling wangi di tongkrongan." />
-  <!-- Google Fonts untuk nuansa tipografi tegas & bergaya komik khas Persona 5 -->
+  <title>ARSENE ★ Sepuh Persona, Top Frag CS2 & Anak DKV Gacor</title>
+  <meta name="description" content="Web resmi pemujaan untuk Arsene — player Persona paling sepuh, top frag CS2, sekaligus anak DKV jago design graphic & editing!" />
+
+  <!-- Favicon & Preview Icon pakai PFP Arsene (Joker.jpg) -->
+  <link rel="icon" type="image/jpeg" href="Asset/Joker.jpg" />
+  <link rel="apple-touch-icon" href="Asset/Joker.jpg" />
+
+  <!-- Open Graph buat preview cakep saat link di-share ke Discord -->
+  <meta property="og:title" content="ARSENE ★ Sepuh Persona, CS2 & Anak DKV Gacor" />
+  <meta property="og:description" content="Web khusus 100% buat memuji Arsene. Kasih Baton Pass Combo, kirim pujian langsung ke Discord-nya, dan baca Calling Card resmi tongkrongan!" />
+  <meta property="og:image" content="Asset/Joker.jpg" />
+  <meta name="theme-color" content="#d90429" />
+
+  <!-- Google Fonts untuk nuansa tipografi tegas & komik khas Persona 5 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-  <!-- Latar pola halftone & garis miring khas UI Persona 5 -->
+  <!-- Latar pola halftone & garis diagonal khas UI Persona 5 -->
   <div class="bg-pattern" aria-hidden="true"></div>
   <div class="bg-slash" aria-hidden="true"></div>
 
-  <!-- Layer efek floating text (GOAT!, 1 MORE!, SEPUH!) saat tombol diklik -->
+  <!-- Layer efek floating text (GOAT!, ONE-TAP!, SEPUH!, NO REVISI!) -->
   <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
 
   <!-- Overlay All-Out Praise (muncul saat Hype Meter penuh 100%) -->
-  <div id="all-out-overlay" class="all-out-overlay hidden" role="dialog" aria-modal="true"
-    aria-labelledby="all-out-title">
+  <div id="all-out-overlay" class="all-out-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="all-out-title">
     <div class="all-out-backdrop"></div>
     <div class="all-out-card">
-      <div class="all-out-tag">★ ALL-OUT PRAISE ★</div>
-      <h2 id="all-out-title" class="all-out-title">THE SHOW'S OVER!</h2>
-      <p class="all-out-sub">ARSENE TERLALU OP, GAK ADA LAWAN!</p>
-      <div class="all-out-quote" id="all-out-quote">
-        "Shadow paling galak di Mementos aja langsung sungkem begitu lihat nama Arsene."
+      <div class="all-out-cutin">
+        <img src="Asset/Joker.jpg" alt="Cut-in Arsene" class="all-out-avatar" />
+        <div class="all-out-cutin-bar">★ ALL-OUT PRAISE ★</div>
       </div>
-      <button id="close-all-out" class="p5-btn p5-btn-white" type="button">
-        LANJUT PUJI LAGI
-      </button>
+      <h2 id="all-out-title" class="all-out-title">THE SHOW'S OVER!</h2>
+      <p class="all-out-sub">ARSENE TERLALU OP — PERSONA, CS2, SAMPAI DKV DI-BORONG SEMUA!</p>
+      <div class="all-out-quote" id="all-out-quote">
+        "Shadow Mementos, musuh CS2, sampai deadline DKV semuanya langsung sungkem lihat Arsene."
+      </div>
+      <div class="all-out-actions">
+        <button id="all-out-copy-discord" class="p5-btn p5-btn-yellow" type="button">
+          <span>📋 COPY + TAG ARSENE DI DISCORD</span>
+        </button>
+        <button id="close-all-out" class="p5-btn p5-btn-white" type="button">
+          <span>LANJUT PUJI LAGI</span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Navigasi atas yang ringkas -->
+  <!-- Navigasi atas -->
   <header class="top-nav">
     <div class="container nav-inner">
       <a href="#hero" class="brand-badge">
-        <span class="brand-star">★</span>
+        <img src="Asset/Joker.jpg" alt="PFP Arsene" class="brand-avatar" />
         <span class="brand-text">ARSENE<span class="brand-accent">.GG</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#mesin-pujian">Mesin Pujian</a>
-        <a href="#social-stats">Social Stats</a>
-        <a href="#hall-of-glaze">Fakta Sepuh</a>
+        <a href="#puji-discord">Puji di Discord</a>
+        <a href="#social-stats">Stats & Skill</a>
         <a href="#calling-card">Calling Card</a>
+        <a href="#portals">Proyek Lain</a>
       </nav>
 
-      <div class="nav-counter" title="Total pujian yang udah kamu kasih ke Arsene">
-        <span class="nav-counter-label">PRAISE</span>
-        <span id="nav-praise-count" class="nav-counter-value">0</span>
+      <div class="nav-right">
+        <button id="sfx-toggle" class="sfx-btn" type="button" title="Nyalakan / matikan efek suara retro UI" aria-pressed="true">
+          🔊 SFX
+        </button>
+        <div class="nav-counter" title="Total pujian yang udah kamu kasih ke Arsene">
+          <span class="nav-counter-label">PRAISE</span>
+          <span id="nav-praise-count" class="nav-counter-value">0</span>
+        </div>
       </div>
     </div>
   </header>
@@ -70,128 +89,122 @@
         <div class="hero-copy">
           <div class="status-pill">
             <span class="dot-live"></span>
-            CONFIDANT RANK: MAX ★ // LIVE FROM MEMENTOS
+            CONFIDANT RANK: MAX ★ // PERSONA • CS2 • DKV
           </div>
 
           <h1 class="hero-title" aria-label="ARSENE">
-            <span class="cutout cutout-black">A</span><span class="cutout cutout-red">R</span><span
-              class="cutout cutout-white">S</span><span class="cutout cutout-black">E</span><span
-              class="cutout cutout-red">N</span><span class="cutout cutout-white">E</span>
+            <span class="cutout cutout-black">A</span><span class="cutout cutout-red">R</span><span class="cutout cutout-white">S</span><span class="cutout cutout-black">E</span><span class="cutout cutout-red">N</span><span class="cutout cutout-white">E</span>
           </h1>
 
           <p class="hero-tagline">
-            Player <span class="highlight-red">Persona</span> paling sepuh, paling wangi, dan paling gacor di
-            tongkrongan.
+            Sepuh <span class="highlight-red">Persona</span>, Mesin One-Tap <span class="highlight-yellow">CS2</span>, dan Anak <span class="highlight-white">DKV</span> paling estetik di tongkrongan.
           </p>
 
           <p class="hero-desc">
-            Web ini dibuat 100% murni tanpa tujuan lain selain memuji Arsene. Mau kamu anak baru atau sesama penghuni
-            voice channel, wajib kasih hormat dulu sebelum lanjut ngobrol.
+            Satu orang tapi skill-nya diborong semua: jago main Persona, aim tajam di CS2, sekaligus jago <strong>Design Graphic &amp; Editing</strong>. Web ini didedikasikan 100% buat memuji Arsene tanpa syarat!
           </p>
 
           <div class="hero-actions">
             <button id="hero-praise-btn" class="p5-btn p5-btn-red" type="button">
               <span>★ PUJI ARSENE SEKARANG</span>
             </button>
-            <a href="#calling-card" class="p5-btn p5-btn-outline">
-              LIHAT CALLING CARD
+            <a href="https://discord.com/users/603224620874858518" target="_blank" rel="noopener noreferrer" class="p5-btn p5-btn-discord">
+              <span>💬 PUJI LANGSUNG DI DISCORD</span>
             </a>
           </div>
 
           <div class="hero-mini-stats">
             <div class="mini-stat">
-              <span class="mini-stat-val">999+</span>
-              <span class="mini-stat-lbl">Jam di Velvet Room</span>
+              <span class="mini-stat-val">MAX ★</span>
+              <span class="mini-stat-lbl">Persona Wild Card</span>
             </div>
             <div class="mini-stat">
-              <span class="mini-stat-val">MAX</span>
-              <span class="mini-stat-lbl">Semua Confidant</span>
+              <span class="mini-stat-val">1-TAP</span>
+              <span class="mini-stat-lbl">CS2 Headshot Machine</span>
             </div>
             <div class="mini-stat">
-              <span class="mini-stat-val">0%</span>
-              <span class="mini-stat-lbl">Kena Game Over</span>
+              <span class="mini-stat-val">0 REV</span>
+              <span class="mini-stat-lbl">DKV Design &amp; Editing</span>
             </div>
           </div>
         </div>
 
-        <!-- Emblem Visual SVG bergaya Topeng Phantom Thief & Api Biru Persona -->
+        <!-- Portrait Card Arsene pakai Asset/Joker.jpg dengan efek 3D tilt -->
         <div class="hero-visual">
-          <div class="emblem-frame">
-            <div class="emblem-burst" aria-hidden="true"></div>
-            <svg class="emblem-svg" viewBox="0 0 360 360" role="img" aria-label="Emblem Phantom Thief Arsene">
-              <defs>
-                <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ff1e42" />
-                  <stop offset="100%" stop-color="#9e001c" />
-                </linearGradient>
-                <linearGradient id="flameGrad" x1="50%" y1="100%" x2="50%" y2="0%">
-                  <stop offset="0%" stop-color="#00d2ff" />
-                  <stop offset="60%" stop-color="#3a7bd5" />
-                  <stop offset="100%" stop-color="#ffffff" />
-                </linearGradient>
-              </defs>
-
-              <!-- Bintang latar merah bergerigi -->
-              <polygon
-                points="180,14 218,118 332,96 246,178 338,258 220,248 180,348 140,248 22,258 114,178 28,96 142,118"
-                fill="url(#crimsonGrad)" stroke="#0a0a0c" stroke-width="8" stroke-linejoin="miter" />
-
-              <!-- Api biru Persona (I am thou, thou art I) -->
-              <path
-                d="M180,52 C225,95 262,140 245,208 C236,245 206,272 180,284 C154,272 124,245 115,208 C98,140 135,95 180,52 Z"
-                fill="url(#flameGrad)" opacity="0.92" />
-
-              <!-- Siluet Top Hat Arsene -->
-              <path d="M110,145 L130,72 L230,72 L250,145 Z" fill="#0a0a0c" stroke="#ffffff" stroke-width="5" />
-              <rect x="82" y="138" width="196" height="22" rx="4" fill="#0a0a0c" stroke="#ffffff" stroke-width="5" />
-              <rect x="125" y="118" width="110" height="16" fill="#d90429" />
-
-              <!-- Topeng Phantom Thief -->
-              <path
-                d="M94,186 C125,168 158,176 180,194 C202,176 235,168 266,186 C258,224 232,244 198,236 L180,222 L162,236 C128,244 102,224 94,186 Z"
-                fill="#ffffff" stroke="#0a0a0c" stroke-width="7" stroke-linejoin="round" />
-
-              <!-- Lubang mata tajam -->
-              <polygon points="118,196 160,206 144,220 116,210" fill="#0a0a0c" />
-              <polygon points="242,196 200,206 216,220 244,210" fill="#0a0a0c" />
-              <!-- Kilatan mata kuning -->
-              <circle cx="138" cy="208" r="4" fill="#ffe600" />
-              <circle cx="222" cy="208" r="4" fill="#ffe600" />
-
-              <!-- Pita teks bawah -->
-              <polygon points="62,272 298,256 308,302 52,318" fill="#0a0a0c" stroke="#ffffff" stroke-width="4" />
-              <text x="180" y="297" text-anchor="middle" fill="#ffe600" font-family="Anton, sans-serif" font-size="28"
-                letter-spacing="4" transform="rotate(-3.8 180 297)">TRUE SEPUH</text>
-            </svg>
-
-            <div class="emblem-sticker">★ WILD CARD USER</div>
+          <div class="portrait-stage" id="hero-tilt-card">
+            <div class="portrait-bg-red" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <img src="Asset/Joker.jpg" alt="Foto Profil Arsene — Joker Persona 5" class="portrait-img" />
+              <div class="portrait-scanline" aria-hidden="true"></div>
+              <div class="portrait-caption">
+                <span class="caption-role">WILD CARD // ANAK DKV</span>
+                <strong class="caption-name">ARSENE</strong>
+              </div>
+            </div>
+            <div class="sticker-top">★ TRUE SEPUH</div>
+            <div class="sticker-bottom">ID: 603224620874858518</div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- RUNNING MARQUEE TICKER ALA PHANTOM THIEVES -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>★ PERSONA SEPUH</span>
+        <span>★ CS2 HEADSHOT MACHINE</span>
+        <span>★ ANAK DKV PANUTAN</span>
+        <span>★ DESIGN GRAPHIC GOD</span>
+        <span>★ EDITING HALUS TANPA REVISI</span>
+        <span>★ TOP FRAG &amp; TOP DESIGNER</span>
+        <span>★ ARSENE = GOAT</span>
+        <span>★ PERSONA SEPUH</span>
+        <span>★ CS2 HEADSHOT MACHINE</span>
+        <span>★ ANAK DKV PANUTAN</span>
+        <span>★ DESIGN GRAPHIC GOD</span>
+        <span>★ EDITING HALUS TANPA REVISI</span>
+        <span>★ TOP FRAG &amp; TOP DESIGNER</span>
+        <span>★ ARSENE = GOAT</span>
+      </div>
+    </div>
+
     <!-- MESIN PUJIAN INTERAKTIF -->
-    <section id="mesin-pujian" class="section">
+    <section id="mesin-pujian" class="section reveal">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">INTERACTIVE GLAZE ENGINE</span>
+          <span class="section-kicker">INTERACTIVE GLAZE ENGINE V2</span>
           <h2 class="section-title">MESIN PEMUJA <span class="text-red">ARSENE</span></h2>
           <p class="section-subtitle">
-            Klik tombolnya terus buat naikin <strong>Baton Pass Combo</strong>. Kalau bar Hype tembus 100%, siap-siap
-            lihat efek <em>All-Out Praise</em>!
+            Pilih topik pujian favoritmu di bawah, terus spam tombolnya buat naikin <strong>Baton Pass Combo</strong>. Tembus 100% Hype Meter buat micu <em>All-Out Praise</em>! (Tips: tekan tombol <code>Spasi</code> juga bisa!)
           </p>
+        </div>
+
+        <!-- Filter Kategori Pujian -->
+        <div class="category-tabs" role="tablist" aria-label="Kategori Pujian Arsene">
+          <button class="cat-tab active" data-category="all" type="button" role="tab" aria-selected="true">
+            ★ SEMUA
+          </button>
+          <button class="cat-tab" data-category="persona" type="button" role="tab" aria-selected="false">
+            🎭 PERSONA
+          </button>
+          <button class="cat-tab" data-category="cs2" type="button" role="tab" aria-selected="false">
+            🎯 CS2
+          </button>
+          <button class="cat-tab" data-category="dkv" type="button" role="tab" aria-selected="false">
+            🎨 DKV / DESIGN &amp; EDITING
+          </button>
         </div>
 
         <div class="praise-machine">
           <!-- Panel kiri: Kotak Pujian Random -->
           <div class="praise-display">
             <div class="praise-display-top">
-              <span class="badge-black">DIALOGUE LOG // DISCORD VC</span>
+              <span id="praise-category-badge" class="badge-black">MODE: SEMUA SKILL</span>
               <span id="combo-badge" class="combo-badge">COMBO x0</span>
             </div>
 
             <blockquote id="praise-quote" class="praise-quote">
-              "Baru juga join tongkrongan, aura Persona Player-nya Arsene udah kerasa sampe layar sebelah."
+              "Otak kanan jago design &amp; editing ala anak DKV, refleks tangan jago one-tap di CS2, selera game mentok di Persona. Arsene emang gak adil kerennya!"
             </blockquote>
 
             <div class="praise-author" id="praise-tag">
@@ -211,13 +224,13 @@
 
             <div class="praise-controls">
               <button id="praise-btn" class="p5-btn p5-btn-red p5-btn-lg" type="button">
-                🔥 KASIH PUJIAN (+1)
+                <span>🔥 KASIH PUJIAN (+1)</span>
               </button>
               <button id="all-out-trigger" class="p5-btn p5-btn-yellow hidden" type="button">
-                ⚡ TRIGGER ALL-OUT PRAISE!
+                <span>⚡ TRIGGER ALL-OUT PRAISE!</span>
               </button>
-              <button id="copy-praise-btn" class="p5-btn p5-btn-dark" type="button">
-                📋 COPY BUAT DISCORD
+              <button id="copy-mention-btn" class="p5-btn p5-btn-discord" type="button">
+                <span>📋 COPY + TAG ARSENE</span>
               </button>
             </div>
             <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
@@ -225,7 +238,7 @@
 
           <!-- Panel kanan: Statistik Sesi -->
           <aside class="praise-scoreboard">
-            <h3 class="scoreboard-title">ARSENE APPRECIATION METER</h3>
+            <h3 class="scoreboard-title">APPRECIATION METER</h3>
 
             <div class="score-big-box">
               <span class="score-label">TOTAL PUJIAN TERCATAT</span>
@@ -246,63 +259,84 @@
       </div>
     </section>
 
+    <!-- PUJI ARSENE LANGSUNG DI DISCORD -->
+    <section id="puji-discord" class="section reveal">
+      <div class="container">
+        <div class="discord-spotlight">
+          <div class="discord-profile">
+            <div class="discord-avatar-wrap">
+              <img src="Asset/Joker.jpg" alt="Avatar Discord Arsene" class="discord-avatar" />
+              <span class="discord-status-dot" title="Selalu Gacor"></span>
+            </div>
+            <div class="discord-info">
+              <span class="badge-discord">DISCORD DIRECT PRAISE</span>
+              <h2 class="discord-name">PUJI ARSENE LANGSUNG!</h2>
+              <p class="discord-desc">
+                Jangan cuma muji di web—langsung meluncur ke Discord-nya atau copy format mention di bawah buat nge-tag Arsene langsung di server tongkrongan!
+              </p>
+              <div class="discord-id-chip">
+                <span class="id-label">USER ID:</span>
+                <code id="discord-user-id">603224620874858518</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="discord-actions">
+            <a href="https://discord.com/users/603224620874858518" target="_blank" rel="noopener noreferrer" class="p5-btn p5-btn-discord">
+              <span>🚀 BUKA PROFIL DISCORD ARSENE</span>
+            </a>
+            <button id="copy-raw-mention" class="p5-btn p5-btn-outline" type="button">
+              <span>🏷️ COPY TAG &lt;@603224620874858518&gt;</span>
+            </button>
+            <button id="copy-quick-glaze" class="p5-btn p5-btn-yellow" type="button">
+              <span>⚡ COPY PUJIAN RANDOM + TAG</span>
+            </button>
+          </div>
+          <p id="discord-feedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- SOCIAL STATS SECTION -->
-    <section id="social-stats" class="section">
+    <section id="social-stats" class="section reveal">
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">CHARACTER PARAMETER</span>
           <h2 class="section-title">SOCIAL STATS <span class="text-red">ARSENE</span></h2>
           <p class="section-subtitle">
-            Orang lain butuh 100 jam main buat mentokin Social Stats. Arsene? Dari lahir udah jebol batas maksimum.
+            Kombinasi langka: jago RPG taktikal, jago FPS kompetitif, dan jago dunia kreatif DKV. Semua parameter udah jebol batas maksimum!
           </p>
         </div>
 
         <div class="stats-grid">
           <!-- Pentagon SVG ala Persona 5 -->
           <div class="radar-card">
-            <svg class="radar-svg" viewBox="0 0 360 330" role="img"
-              aria-label="Grafik Pentagon Social Stats Arsene yang semuanya MAX">
-              <!-- Pentagon luar & jaring -->
-              <polygon points="180,35 310,128 260,280 100,280 50,128" fill="rgba(255,255,255,0.04)" stroke="#ffffff"
-                stroke-width="2" stroke-dasharray="6,4" />
-              <polygon points="180,75 270,140 236,245 124,245 90,140" fill="none" stroke="rgba(255,255,255,0.22)"
-                stroke-width="1.5" />
-              <polygon points="180,115 230,152 212,210 148,210 130,152" fill="none" stroke="rgba(255,255,255,0.16)"
-                stroke-width="1.5" />
+            <svg class="radar-svg" viewBox="0 0 360 330" role="img" aria-label="Grafik Pentagon Social Stats Arsene yang semuanya MAX">
+              <polygon points="180,35 310,128 260,280 100,280 50,128" fill="rgba(255,255,255,0.04)" stroke="#ffffff" stroke-width="2" stroke-dasharray="6,4" />
+              <polygon points="180,75 270,140 236,245 124,245 90,140" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <polygon points="180,115 230,152 212,210 148,210 130,152" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
 
-              <!-- Garis sumbu -->
               <line x1="180" y1="170" x2="180" y2="35" stroke="rgba(255,255,255,0.2)" />
               <line x1="180" y1="170" x2="310" y2="128" stroke="rgba(255,255,255,0.2)" />
               <line x1="180" y1="170" x2="260" y2="280" stroke="rgba(255,255,255,0.2)" />
               <line x1="180" y1="170" x2="100" y2="280" stroke="rgba(255,255,255,0.2)" />
               <line x1="180" y1="170" x2="50" y2="128" stroke="rgba(255,255,255,0.2)" />
 
-              <!-- Area Stat Arsene (MAX OVERFLOW!) -->
-              <polygon class="radar-fill" points="180,28 318,125 266,286 94,286 42,125" fill="rgba(217, 4, 41, 0.72)"
-                stroke="#ffe600" stroke-width="4" />
+              <polygon class="radar-fill" points="180,28 318,125 266,286 94,286 42,125" fill="rgba(217, 4, 41, 0.72)" stroke="#ffe600" stroke-width="4" />
 
-              <!-- Titik bintang tiap sudut -->
               <circle cx="180" cy="28" r="6" fill="#ffe600" />
               <circle cx="318" cy="125" r="6" fill="#ffe600" />
               <circle cx="266" cy="286" r="6" fill="#ffe600" />
               <circle cx="94" cy="286" r="6" fill="#ffe600" />
               <circle cx="42" cy="125" r="6" fill="#ffe600" />
 
-              <!-- Label sudut -->
-              <text x="180" y="18" text-anchor="middle" fill="#ffffff" font-family="Anton, sans-serif" font-size="16"
-                letter-spacing="1">KNOWLEDGE ★</text>
-              <text x="322" y="114" text-anchor="end" fill="#ffffff" font-family="Anton, sans-serif" font-size="15"
-                letter-spacing="1">CHARM ★</text>
-              <text x="275" y="312" text-anchor="middle" fill="#ffffff" font-family="Anton, sans-serif" font-size="15"
-                letter-spacing="1">PROFICIENCY ★</text>
-              <text x="85" y="312" text-anchor="middle" fill="#ffffff" font-family="Anton, sans-serif" font-size="15"
-                letter-spacing="1">GUTS ★</text>
-              <text x="38" y="114" text-anchor="start" fill="#ffffff" font-family="Anton, sans-serif" font-size="15"
-                letter-spacing="1">KINDNESS ★</text>
+              <text x="180" y="18" text-anchor="middle" fill="#ffffff" font-family="Anton, sans-serif" font-size="16" letter-spacing="1">KNOWLEDGE ★</text>
+              <text x="322" y="114" text-anchor="end" fill="#ffffff" font-family="Anton, sans-serif" font-size="15" letter-spacing="1">CHARM ★</text>
+              <text x="275" y="312" text-anchor="middle" fill="#ffffff" font-family="Anton, sans-serif" font-size="15" letter-spacing="1">PROFICIENCY ★</text>
+              <text x="85" y="312" text-anchor="middle" fill="#ffffff" font-family="Anton, sans-serif" font-size="15" letter-spacing="1">GUTS ★</text>
+              <text x="38" y="114" text-anchor="start" fill="#ffffff" font-family="Anton, sans-serif" font-size="15" letter-spacing="1">KINDNESS ★</text>
 
-              <!-- Tengah -->
-              <text x="180" y="178" text-anchor="middle" fill="#ffffff" font-family="Anton, sans-serif" font-size="28"
-                letter-spacing="2">MAX!</text>
+              <text x="180" y="178" text-anchor="middle" fill="#ffffff" font-family="Anton, sans-serif" font-size="28" letter-spacing="2">MAX!</text>
             </svg>
           </div>
 
@@ -310,133 +344,125 @@
           <div class="stat-list">
             <article class="stat-item">
               <div class="stat-top">
-                <h3>KNOWLEDGE — Erudite Level Dewa</h3>
+                <h3>KNOWLEDGE — Sepuh Persona &amp; Teori Visual</h3>
                 <span class="stat-rank">RANK 5 / MAX</span>
               </div>
-              <div class="stat-bar">
-                <div class="stat-bar-fill" style="width: 100%;"></div>
-              </div>
-              <p>Hafal semua kelemahan Shadow, resep Fusion Velvet Room, sampai jawaban ujian kelas tanpa buka wiki.</p>
+              <div class="stat-bar"><div class="stat-bar-fill" style="width: 100%;"></div></div>
+              <p>Hafal resep Fusion Velvet Room, hafal smoke lineup CS2, sekaligus paham teori warna, tipografi, dan komposisi luar kepala.</p>
             </article>
 
             <article class="stat-item">
               <div class="stat-top">
-                <h3>CHARM — Debonair Tongkrongan</h3>
+                <h3>PROFICIENCY — Tangan Dewa (Aim &amp; Pen Tool)</h3>
                 <span class="stat-rank">RANK 5 / MAX</span>
               </div>
-              <div class="stat-bar">
-                <div class="stat-bar-fill" style="width: 100%;"></div>
-              </div>
-              <p>Baru nongol di Discord aja suasana langsung adem. Definisi karakter utama yang beneran punya aura.</p>
+              <div class="stat-bar"><div class="stat-bar-fill" style="width: 100%;"></div></div>
+              <p>Crosshair placement di CS2 setajam bezier curve di Illustrator. Timeline editing rapi, transisi mulus, zero lag, zero revisi!</p>
             </article>
 
             <article class="stat-item">
               <div class="stat-top">
-                <h3>GUTS — Lionhearted Anti Keder</h3>
+                <h3>GUTS — Mental Clutch 1v5 &amp; Deadline DKV</h3>
                 <span class="stat-rank">RANK 5 / MAX</span>
               </div>
-              <div class="stat-bar">
-                <div class="stat-bar-fill" style="width: 100%;"></div>
-              </div>
-              <p>Lawan Reaper atau secret boss di mode tersusah sambil santai. Mental baja, gak kenal tombol kabur.</p>
+              <div class="stat-bar"><div class="stat-bar-fill" style="width: 100%;"></div></div>
+              <p>Lawan secret boss Persona di Merciless, clutch 1v5 di Mirage, sampai ngebut render tugas DKV—semuanya dihadapi dengan tenang.</p>
             </article>
 
             <article class="stat-item">
               <div class="stat-top">
-                <h3>PROFICIENCY — Transcendent Build</h3>
+                <h3>CHARM — Aura Karakter Utama</h3>
                 <span class="stat-rank">RANK 5 / MAX</span>
               </div>
-              <div class="stat-bar">
-                <div class="stat-bar-fill" style="width: 100%;"></div>
-              </div>
-              <p>Build Persona selalu optimal dan rapi. Sekali turn langsung All-Out Attack, musuh gak dikasih napas.
-              </p>
+              <div class="stat-bar"><div class="stat-bar-fill" style="width: 100%;"></div></div>
+              <p>Baru masuk VC Discord atau pamer karya terbaru, seisi tongkrongan langsung auto tepuk tangan. Selera estetikanya gak pernah gagal.</p>
             </article>
 
             <article class="stat-item">
               <div class="stat-top">
-                <h3>KINDNESS — Angelic Sepuh</h3>
+                <h3>KINDNESS — Panutan Tongkrongan</h3>
                 <span class="stat-rank">RANK 5 / MAX</span>
               </div>
-              <div class="stat-bar">
-                <div class="stat-bar-fill" style="width: 100%;"></div>
-              </div>
-              <p>Walau udah level sepuh Persona, tetap asik diajak mabar, ngobrol, dan sharing tips ke anak-anak lain.
-              </p>
+              <div class="stat-bar"><div class="stat-bar-fill" style="width: 100%;"></div></div>
+              <p>Walau skill-nya multi-talenta dari game sampai desain, tetap humble dan asik banget buat diajak mabar maupun sharing ilmu.</p>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- HALL OF GLAZE -->
-    <section id="hall-of-glaze" class="section">
+    <!-- HALL OF GLAZE (PERSONA × CS2 × DKV) -->
+    <section id="hall-of-glaze" class="section reveal">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">VERIFIED FACTS</span>
-          <h2 class="section-title">KENAPA <span class="text-red">ARSENE</span> WAJIB DIPUJI?</h2>
+          <span class="section-kicker">VERIFIED SKILLSET</span>
+          <h2 class="section-title">KENAPA <span class="text-red">ARSENE</span> TERLALU GG?</h2>
           <p class="section-subtitle">
-            Bukan sekadar opini, ini udah jadi fakta mutlak yang disepakati seluruh penghuni Metaverse.
+            Bukan sekadar jago di satu bidang—Arsene itu definisi <em>all-rounder</em> sejati. Ini buktinya:
           </p>
         </div>
 
         <div class="facts-grid">
           <article class="fact-card">
-            <span class="fact-num">01</span>
-            <h3>Selera Game Tingkat Tinggi</h3>
-            <p>Main seri Persona itu butuh dedikasi, selera musik top tier, dan kesabaran tingkat dewa. Arsene punya
-              ketiganya sekaligus.</p>
+            <div class="fact-head">
+              <span class="fact-num">01</span>
+              <span class="fact-tag">PERSONA</span>
+            </div>
+            <h3>Wild Card Sejati &amp; Selera Top Tier</h3>
+            <p>Main seri Persona sampai khatam luar dalam. Manajemen SP irit, Baton Pass selalu bersih, dan pakai nama <strong>Arsene</strong>—Persona paling ikonik se-franchise.</p>
           </article>
 
           <article class="fact-card">
-            <span class="fact-num">02</span>
-            <h3>Nama Aja Udah Ikonik</h3>
-            <p>Pakai nama <strong>Arsene</strong>—Persona ikonik paling keren se-franchise. Gak ada yang lebih cocok
-              menyandang nama ini selain dia.</p>
+            <div class="fact-head">
+              <span class="fact-num">02</span>
+              <span class="fact-tag fact-tag-yellow">CS2</span>
+            </div>
+            <h3>Mesin One-Tap &amp; Top Frag Langganan</h3>
+            <p>Baru musuh nongol sepersekian detik, crosshair Arsene udah nempel di kepala. Kalau udah pegang AK-47 atau AWP, tim lawan mending langsung siap-siap eco round.</p>
           </article>
 
           <article class="fact-card">
-            <span class="fact-num">03</span>
-            <h3>Ahli Strategi Turn-Based</h3>
-            <p>Baton Pass selalu mulus, manajemen SP gak pernah boncos, dan timing buff/debuff selalu presisi kayak
-              kalkulator berjalan.</p>
+            <div class="fact-head">
+              <span class="fact-num">03</span>
+              <span class="fact-tag fact-tag-blue">DKV • DESIGN</span>
+            </div>
+            <h3>Mata Elang Anak DKV</h3>
+            <p>Tipografi presisi, hierarki visual jelas, pemilihan warna selalu nyambung. Geser 1 pixel aja ketahuan! Bikin desain apapun langsung kelihatan berkelas kayak buatan studio pro.</p>
           </article>
 
           <article class="fact-card">
-            <span class="fact-num">04</span>
-            <h3>Playlist Hidupnya Selalu Banger</h3>
-            <p>Begitu Arsene online, rasanya kayak otomatis ke-play <em>Last Surprise</em> atau <em>Rivers in the
-                Desert</em> di background.</p>
+            <div class="fact-head">
+              <span class="fact-num">04</span>
+              <span class="fact-tag fact-tag-purple">EDITING</span>
+            </div>
+            <h3>Editing Halus, Pacing Bikin Nagih</h3>
+            <p>Mau ngedit video montase CS2, konten estetik, atau motion graphic—timing cut, keyframe, sampai sinkronisasi beat musiknya selalu bikin merinding.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- CALLING CARD + PAPAN PUJIAN WARGA -->
-    <section id="calling-card" class="section">
+    <section id="calling-card" class="section reveal">
       <div class="container calling-grid">
         <!-- Kartu Calling Card Klasik -->
         <div class="calling-card-wrapper">
-          <div class="calling-card">
+          <div class="calling-card" id="calling-card-tilt">
             <div class="calling-header">
               <span class="cc-cut cc-black">T</span><span class="cc-cut cc-white">O</span>
               <span class="cc-space"></span>
-              <span class="cc-cut cc-black">A</span><span class="cc-cut cc-white">R</span><span
-                class="cc-cut cc-black">S</span><span class="cc-cut cc-white">E</span><span
-                class="cc-cut cc-black">N</span><span class="cc-cut cc-white">E</span>
+              <span class="cc-cut cc-black">A</span><span class="cc-cut cc-white">R</span><span class="cc-cut cc-black">S</span><span class="cc-cut cc-white">E</span><span class="cc-cut cc-black">N</span><span class="cc-cut cc-white">E</span>
             </div>
 
             <div class="calling-body">
               <p>
-                <strong>Wahai Arsene, sang Player Persona legendaris,</strong>
+                <strong>Wahai Arsene, sang Sepuh Persona, Top Frag CS2, dan Anak DKV kebanggaan tongkrongan,</strong>
               </p>
               <p>
-                Karena kehebatanmu yang terlalu kelewat batas, selera game-mu yang terlalu keren, dan aura sepuhmu yang
-                bikin semua orang di tongkrongan respek...
+                Karena aim-mu yang terlalu tajam, hasil design graphic &amp; editing-mu yang terlalu rapi, serta aura Phantom Thief-mu yang gak ada tandingannya...
               </p>
               <p>
-                Kami menyatakan bahwa kamu <strong>RESMI MENJADI GOAT</strong> di server ini. Tidak ada yang bisa
-                menolak fakta tersebut. Teruslah jadi panutan dan jangan pernah berhenti jadi keren!
+                Kami menyatakan bahwa kamu <strong>RESMI MENJADI GOAT MUTLAK</strong>. Teruslah berkarya di dunia DKV, teruslah nge-carry di CS2, dan jangan pernah berhenti jadi panutan!
               </p>
             </div>
 
@@ -452,23 +478,22 @@
           <div class="wall-header">
             <span class="badge-black">CONFIDANT NOTES</span>
             <h3>TULIS PUJIANMU BUAT ARSENE</h3>
-            <p>Mau nambahin pujian pribadi buat Arsene? Tulis di bawah, langsung nempel di papan!</p>
+            <p>Mau muji aim CS2-nya, karya DKV-nya, atau Persona-nya? Tulis di sini biar langsung nempel di papan!</p>
           </div>
 
           <form id="praise-form" class="praise-form">
             <div class="form-group">
               <label for="sender-name">Namamu / Nickname Discord</label>
-              <input id="sender-name" type="text" maxlength="30" placeholder="Contoh: Fikri, Joker KW, dll." required />
+              <input id="sender-name" type="text" maxlength="30" placeholder="Contoh: Fikri, Rekan Mabar CS2, dll." required />
             </div>
 
             <div class="form-group">
               <label for="sender-message">Kalimat Pujian</label>
-              <textarea id="sender-message" rows="3" maxlength="160"
-                placeholder="Tulis pujian paling tulus buat sang sepuh Persona..." required></textarea>
+              <textarea id="sender-message" rows="3" maxlength="180" placeholder="Tulis pujian paling tulus buat Arsene..." required></textarea>
             </div>
 
             <button class="p5-btn p5-btn-red" type="submit">
-              ★ TEMPEL PUJIAN
+              <span>★ TEMPEL PUJIAN</span>
             </button>
           </form>
 
@@ -478,20 +503,75 @@
         </div>
       </div>
     </section>
+
+    <!-- PORTAL PROYEK LAIN (PEMUJIAN & PE-LAB) -->
+    <section id="portals" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">METAVERSE PORTALS</span>
+          <h2 class="section-title">JELAJAHI <span class="text-red">PROYEK LAINNYA</span></h2>
+          <p class="section-subtitle">
+            Berawal dari iseng bikin web ini buat Arsene, akhirnya merembet ke proyek-proyek seru lainnya. Yuk mampir sekalian!
+          </p>
+        </div>
+
+        <div class="portal-grid">
+          <!-- Portal 1: Pemujian -->
+          <a href="https://fikrisalim-ra.github.io/Pemujian/" target="_blank" rel="noopener noreferrer" class="portal-card portal-pemujian">
+            <div class="portal-media">
+              <img src="Asset/Aemeth-Pemujian.png" alt="Aemeth — Maskot Portal Pemujian" class="portal-img portal-img-pixel" />
+            </div>
+            <div class="portal-content">
+              <span class="portal-badge">BORN FROM THIS SITE ★</span>
+              <h3 class="portal-title">PEMUJIAN</h3>
+              <p class="portal-desc">
+                Gara-gara web Arsene ini hasilnya kelewat bagus, akhirnya lahirlah hub <strong>Pemujian</strong>! Tempat kumpul web-web khusus buat muji temen tongkrongan lainnya.
+              </p>
+              <span class="portal-cta">KUNJUNGI PEMUJIAN →</span>
+            </div>
+          </a>
+
+          <!-- Portal 2: PE-LAB -->
+          <a href="https://fikrisalim-ra.github.io/PE-LAB/" target="_blank" rel="noopener noreferrer" class="portal-card portal-pelab">
+            <div class="portal-media">
+              <img src="Asset/Mornye-PE-Lab.avif" alt="Mornye — Maskot PE-LAB" class="portal-img portal-img-cover" />
+            </div>
+            <div class="portal-content">
+              <span class="portal-badge portal-badge-blue">OTHER PROJECTS // LAB</span>
+              <h3 class="portal-title">PE-LAB</h3>
+              <p class="portal-desc">
+                Penasaran sama eksperimen web, tools, dan proyek kreatifku yang lain? Langsung mampir ke <strong>PE-LAB</strong> buat lihat katalog lengkapnya!
+              </p>
+              <span class="portal-cta">KUNJUNGI PE-LAB →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-main">
-        ★ <strong>ARSENE APPRECIATION SITE</strong> — Dibuat 100% buat memuji sang player Persona.
-      </p>
-      <p class="footer-sub">
-        Take Your Heart • Jangan lupa istirahat habis maraton Persona 100 jam!
-      </p>
+      <div class="footer-brand">
+        <img src="Asset/Joker.jpg" alt="Arsene Icon" class="footer-icon" />
+        <div>
+          <p class="footer-main">
+            ★ <strong>ARSENE APPRECIATION SITE</strong> — 100% didedikasikan buat sang Sepuh Persona, Top Frag CS2 &amp; Anak DKV.
+          </p>
+          <p class="footer-sub">
+            Take Your Heart • Jangan lupa Ctrl+S file desain &amp; istirahat habis push CS2 / maraton Persona!
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://discord.com/users/603224620874858518" target="_blank" rel="noopener noreferrer">Discord Arsene</a>
+        <a href="https://fikrisalim-ra.github.io/Pemujian/" target="_blank" rel="noopener noreferrer">Pemujian</a>
+        <a href="https://fikrisalim-ra.github.io/PE-LAB/" target="_blank" rel="noopener noreferrer">PE-LAB</a>
+      </div>
     </div>
   </footer>
 
   <script src="script.js"></script>
 </body>
-
 </html>
