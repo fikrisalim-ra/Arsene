@@ -1,21 +1,21 @@
 /* ==========================================================
-   ARSENE APPRECIATION SITE V2 — PURE VANILLA JAVASCRIPT
-   Fitur: Filter Kategori (Persona / CS2 / DKV), Discord Mention,
-   Web Audio SFX, Baton Pass Combo, All-Out Praise, 3D Tilt & Guestbook.
+   ARSENE APPRECIATION SITE V3 — PURE VANILLA JAVASCRIPT
+   Fitur: 36 Pujian (Persona, CS2, osu! STD, DKV, Kopi Kajenan),
+   Cafe Kajenan Coffee Brew, Phantom Trophies + Toast,
+   Web Audio SFX, Scroll Progress, 3D Tilt & Guestbook.
    ========================================================== */
 
-const ARSENE_DISCORD_ID = "603224620874858518";
-const ARSENE_MENTION = `<@${ARSENE_DISCORD_ID}>`;
-
 const STORAGE_KEYS = {
-  COUNT: "arsene_praise_count_v2",
-  NOTES: "arsene_praise_notes_v2",
-  SFX: "arsene_sfx_enabled_v2",
+  COUNT: "arsene_praise_count_v3",
+  NOTES: "arsene_praise_notes_v3",
+  SFX: "arsene_sfx_enabled_v3",
+  BREWS: "arsene_kajenan_brews_v3",
+  TROPHIES: "arsene_trophies_v3",
 };
 
-// Bank kalimat pujian lengkap (Persona, CS2, DKV / Design Graphic & Editing)
+// Bank 36 kalimat pujian (Persona, CS2, osu! STD, DKV & Editing, Kopi & Cafe Kajenan)
 const PRAISE_LIST = [
-  // --- PERSONA ---
+  // --- PERSONA (7) ---
   {
     category: "persona",
     text: "RNG di Velvet Room aja sungkem kalau Arsene yang lagi fusion Persona.",
@@ -48,11 +48,11 @@ const PRAISE_LIST = [
   },
   {
     category: "persona",
-    text: "Nama Discord Arsene, PFP Joker—selera RPG dan musiknya emang udah top tier sejak awal.",
+    text: "Nama Arsene, PFP Joker, terus punya cafe kopi sendiri kayak Leblanc. Ini sih bukan fans Persona lagi—ini Joker versi dunia nyata!",
     author: "— Warga Tongkrongan",
   },
 
-  // --- CS2 ---
+  // --- CS2 (7) ---
   {
     category: "cs2",
     text: "Aim one-tap Arsene di CS2 lebih presisi daripada anchor point Pen Tool di Illustrator!",
@@ -80,16 +80,53 @@ const PRAISE_LIST = [
   },
   {
     category: "cs2",
-    text: "Mabar CS2 bareng Arsene tuh ibarat naik taksi VIP: tinggal duduk manis, tau-tau udah carry sampai menang.",
+    text: "Mabar CS2 bareng Arsene tuh ibarat naik taksi VIP: tinggal duduk manis, tau-tau udah di-carry sampai menang.",
     author: "— Temen Satu Lobby",
   },
   {
     category: "cs2",
-    text: "Musuh di CS2 sampai ngecek profil Steam Arsene saking gak percaya sama aim-nya yang kelewat wangi.",
+    text: "Musuh di CS2 sampai ngecek Steam profile ArseNe- saking gak percaya sama aim-nya yang kelewat wangi.",
     author: "— Chat All Musuh",
   },
 
-  // --- DKV / DESIGN GRAPHIC & EDITING ---
+  // --- OSU! STD (7) ---
+  {
+    category: "osu",
+    text: "Tangan Arsene main osu! STD geraknya lebih cepet dari mata penonton yang cuma bisa melongo lihat kursornya terbang!",
+    author: "— Penonton Replay osu! STD",
+  },
+  {
+    category: "osu",
+    text: "Jump map rapat, stream ngebut, sampai akurasi tinggi—semuanya dilibas bersih sama Arsene di osu! STD.",
+    author: "— Komunitas Klik Lingkaran",
+  },
+  {
+    category: "osu",
+    text: "Pantesan aim CS2-nya tajem banget, lha wong pemanasannya aja klik lingkaran kecepatan cahaya di osu! STD!",
+    author: "— Teori Aim Tongkrongan",
+  },
+  {
+    category: "osu",
+    text: "Stamina jari Arsene buat nge-stream beatmap osu! udah kayak keyboard mekanikal ber-turbo. Gak ada capeknya!",
+    author: "— Pengamat Profile osu! #18352852",
+  },
+  {
+    category: "osu",
+    text: "Orang lain baru lihat Approach Circle muncul udah panik. Arsene? Santai klik 300 terus sampai Full Combo!",
+    author: "— Fans Rhythm Game",
+  },
+  {
+    category: "osu",
+    text: "Kursor osu! Arsene geraknya kayak pakai magnet ke tengah circle. Akurasinya bikin iri satu server!",
+    author: "— Spectator Mode",
+  },
+  {
+    category: "osu",
+    text: "Kalau Peppy lihat gameplay osu! STD-nya Arsene, mungkin langsung dikasih badge penghormatan khusus.",
+    author: "— Warga osu! Indonesia",
+  },
+
+  // --- DKV / DESIGN GRAPHIC & EDITING (8) ---
   {
     category: "dkv",
     text: "Mata elang anak DKV! Elemen geser 1 pixel aja langsung ketahuan sama Arsene, estetikanya gak pernah gagal.",
@@ -102,12 +139,12 @@ const PRAISE_LIST = [
   },
   {
     category: "dkv",
-    text: "Editing video Arsene transisinya terlalu halus—keyframe, pacing, sampai sync beat musiknya bikin merinding.",
-    author: "— Penonton Montase & Konten",
+    text: "Editing video di channel @ArseNe-Ch transisinya terlalu halus—keyframe, pacing, sampai sync beat musiknya bikin merinding.",
+    author: "— Subscriber Setia @ArseNe-Ch",
   },
   {
     category: "dkv",
-    text: "Kombinasi langka di muka bumi: otak kanan jago design graphic & editing ala anak DKV, refleks tangan jago one-tap di CS2.",
+    text: "Kombinasi langka di muka bumi: otak kanan jago design graphic & editing ala anak DKV, refleks tangan jago CS2 & osu! STD.",
     author: "— Fakta Ilmiah Tongkrongan",
   },
   {
@@ -118,53 +155,115 @@ const PRAISE_LIST = [
   {
     category: "dkv",
     text: "Di saat orang lain bingung layer numpuk, Arsene udah kelar render video editan kelas dewa sambil santai.",
-    author: "— Timeline Premiere / AE",
+    author: "— Timeline Editing",
   },
   {
     category: "dkv",
-    text: "Anak DKV panutan! Mau bikin grafis, layout, atau editan video—semua yang disentuh Arsene otomatis naik kelas.",
+    text: "Belom subscribe @ArseNe-Ch? Rugi besar! Itu tempat bukti nyata kalau sentuhan editing anak DKV tuh beda kelas.",
+    author: "— Tim Promosi Tongkrongan",
+  },
+  {
+    category: "dkv",
+    text: "Semua yang disentuh Arsene—dari thumbnail, layout grafis, sampai motion—otomatis langsung naik kasta jadi estetik!",
     author: "— Warga Server Discord",
   },
+
+  // --- KOPI & CAFE KAJENAN (7) ---
+  {
+    category: "kopi",
+    text: "Di Persona 5 ada Cafe Leblanc, di dunia nyata ada Cafe Kajenan punya Arsene! Bener-bener Master Coffee real life.",
+    author: "— Sojiro Sakura (Approve ★)",
+  },
+  {
+    category: "kopi",
+    text: "Sekali seruput kopi racikan barista Arsene di Cafe Kajenan, SP langsung penuh +100 dan siap lanjut push rank!",
+    author: "— Pelanggan Setia Kajenan",
+  },
+  {
+    category: "kopi",
+    text: "Anak DKV yang juga jago jadi barista? Gak heran menu & estetika Cafe Kajenan pasti juara di rasa sekaligus di mata!",
+    author: "— Penikmat Kopi Estetik",
+  },
+  {
+    category: "kopi",
+    text: "Bukan cuma jago klik mouse di CS2 & osu!, tangan Arsene juga luwes banget meracik kopi di balik bar Kajenan.",
+    author: "— Barista Enthusiast",
+  },
+  {
+    category: "kopi",
+    text: "Kalau ngopi di Cafe Kajenan sambil dengerin OST Beneath the Mask, rasanya udah kayak nongkrong di markas Phantom Thieves.",
+    author: "— Pengunjung Impian",
+  },
+  {
+    category: "kopi",
+    text: "Masih muda udah punya skill desain, jago game, PLUS punya cafe kopi sendiri bernama Kajenan. Arsene emang panutan banget!",
+    author: "— Warga Tongkrongan Bangga",
+  },
+  {
+    category: "kopi",
+    text: "Takaran kopi Arsene selalu pas kayak akurasi 300 di osu!—gak pernah meleset, nikmatnya selalu nendang!",
+    author: "— Reviewer Kopi #1",
+  },
+];
+
+const KAJENAN_MENU = [
+  "Kajenan Signature Pour-Over — Aroma nikmat, SP langsung pulih +100!",
+  "Leblanc × Kajenan Espresso — Fokus naik 200%, siap one-tap & FC osu!",
+  "Wild Card Latte Art — Rapi banget latte art-nya, kelihatan sentuhan anak DKV!",
+  "Kajenan Cold Brew — Adem, seger, cocok nemenin render video @ArseNe-Ch!",
+  "Master Arsene Special Blend — Racikan rahasia bintang lima, bikin nagih!",
 ];
 
 const CATEGORY_LABELS = {
   all: "MODE: SEMUA SKILL",
   persona: "MODE: 🎭 PERSONA SEPUH",
   cs2: "MODE: 🎯 CS2 TOP FRAG",
-  dkv: "MODE: 🎨 ANAK DKV (DESIGN & EDITING)",
+  osu: "MODE: ⭕ OSU! STD AIM DEWA",
+  dkv: "MODE: 🎨 DKV & EDITING",
+  kopi: "MODE: ☕ KOPI & CAFE KAJENAN",
 };
 
 const FX_WORDS_BY_CATEGORY = {
-  all: ["1 MORE!", "GOAT!", "SEPUH!", "ONE-TAP!", "NO REVISI!", "RANK MAX!", "WANGI!", "GG PARAH!"],
+  all: ["1 MORE!", "GOAT!", "ONE-TAP!", "300! FC!", "NO REVISI!", "SP +100 ☕", "RANK MAX!", "GG PARAH!"],
   persona: ["1 MORE!", "BATON PASS!", "WILD CARD!", "RANK MAX!", "PERSONA!", "WEAK!"],
   cs2: ["ONE-TAP!", "HEADSHOT!", "ACE!", "CLUTCH KING!", "TOP FRAG!", "EZ CARRY!"],
+  osu: ["300!", "FULL COMBO!", "SS RANK!", "GOD AIM!", "SPEED DEMON!", "PP RECORD!"],
   dkv: ["NO REVISI!", "CLEAN LAYOUT!", "KEYFRAME GOD!", "ESTETIK!", "100% ACC!", "SMOOTH EDIT!"],
+  kopi: ["SP +100 ☕", "KAJENAN TOP!", "MASTER BARISTA!", "NIKMAT!", "AROMA WANGI!", "LEBLANC IRL!"],
 };
 
 const FAN_RANKS = [
   { min: 0, title: "Rank 1 — Fans Pemula" },
-  { min: 5, title: "Rank 2 — Penonton Stream CS2" },
-  { min: 15, title: "Rank 3 — Pengagum Karya DKV" },
-  { min: 30, title: "Rank 4 — Rekan Mementos" },
-  { min: 50, title: "Rank 5 — Confidant Akrab" },
-  { min: 75, title: "Rank 7 — Murid Velvet & Adobe" },
-  { min: 100, title: "Rank 10 — CONFIDANT MAX ★" },
+  { min: 5, title: "Rank 2 — Penonton @ArseNe-Ch" },
+  { min: 15, title: "Rank 3 — Pelanggan Cafe Kajenan" },
+  { min: 30, title: "Rank 4 — Saksi Aim CS2 & osu!" },
+  { min: 50, title: "Rank 5 — Pengagum Karya DKV" },
+  { min: 80, title: "Rank 8 — Rekan Mementos" },
+  { min: 120, title: "Rank 10 — CONFIDANT MAX ★" },
+];
+
+const TROPHY_DEFS = [
+  { id: "first_glaze", label: "★ First Glaze", desc: "Kasih pujian pertama buat Arsene" },
+  { id: "combo_10", label: "🔥 Combo x10", desc: "Tembus Baton Pass Combo x10" },
+  { id: "all_out", label: "⚡ All-Out Fan", desc: "Picu All-Out Praise 100%" },
+  { id: "kajenan", label: "☕ Kajenan Regular", desc: "Seduh kopi virtual Cafe Kajenan" },
+  { id: "supporter", label: "🔗 True Supporter", desc: "Kunjungi profil Arsene atau tulis note" },
 ];
 
 const DEFAULT_NOTES = [
   {
     name: "Fikri (Creator)",
-    message: "Respect buat Arsene! Awalnya cuma iseng bikin web puji-pujian buat elu, eh malah jadi keterusan bikin Pemujian wkwk. Sehat terus puh Persona, CS2 & DKV!",
+    message: "Respect gede buat Arsene! Sepuh Persona, jago CS2 & osu! STD, anak DKV, terus punya Cafe Kajenan pula. Sukses terus buat Kajenan & channel @ArseNe-Ch!",
     time: "Pinned ★",
   },
   {
-    name: "Rekan Lobby CS2",
-    message: "Tolong lain kali aim one-tap-nya dibagi-bagi dikit dong Arsene, jangan disikat semua sendiri!",
+    name: "Pelanggan Cafe Kajenan",
+    message: "Beneran Joker versi dunia nyata—abis ngurus kopi nikmat di Kajenan langsung lanjut one-tap CS2 & FC osu! STD!",
     time: "Pinned ★",
   },
   {
-    name: "Fans Karya DKV",
-    message: "Design graphic sama editing-nya Arsene gak pernah gagal. Beneran definisi anak DKV gacor!",
+    name: "Subscriber @ArseNe-Ch",
+    message: "Editannya rapi banget, desainnya cakep, gameplay-nya wangi. Kurang apa lagi coba Arsene ini?!",
     time: "Pinned ★",
   },
 ];
@@ -172,6 +271,7 @@ const DEFAULT_NOTES = [
 // ==========================================================
 // AMBIL ELEMEN DOM
 // ==========================================================
+const scrollProgressEl = document.getElementById("scroll-progress");
 const navPraiseCount = document.getElementById("nav-praise-count");
 const totalPraiseCount = document.getElementById("total-praise-count");
 const fanRankEl = document.getElementById("fan-rank");
@@ -188,18 +288,22 @@ const catTabs = document.querySelectorAll(".cat-tab");
 const heroPraiseBtn = document.getElementById("hero-praise-btn");
 const praiseBtn = document.getElementById("praise-btn");
 const allOutTriggerBtn = document.getElementById("all-out-trigger");
-const copyMentionBtn = document.getElementById("copy-mention-btn");
-const copyFeedbackEl = document.getElementById("copy-feedback");
+const quickBrewBtn = document.getElementById("quick-brew-btn");
+const kajenanBrewBtn = document.getElementById("kajenan-brew-btn");
+const coffeeCupAnim = document.getElementById("coffee-cup-anim");
+const brewStatusEl = document.getElementById("brew-status");
+const brewLogEl = document.getElementById("brew-log");
+const brewCountEl = document.getElementById("brew-count");
+
 const resetPraiseBtn = document.getElementById("reset-praise-btn");
 const sfxToggleBtn = document.getElementById("sfx-toggle");
 
-const copyRawMentionBtn = document.getElementById("copy-raw-mention");
-const copyQuickGlazeBtn = document.getElementById("copy-quick-glaze");
-const discordFeedbackEl = document.getElementById("discord-feedback");
+const trophyCountEl = document.getElementById("trophy-count");
+const trophyListEl = document.getElementById("trophy-list");
+const toastContainer = document.getElementById("toast-container");
 
 const allOutOverlay = document.getElementById("all-out-overlay");
 const allOutQuoteEl = document.getElementById("all-out-quote");
-const allOutCopyDiscordBtn = document.getElementById("all-out-copy-discord");
 const closeAllOutBtn = document.getElementById("close-all-out");
 
 const fxLayer = document.getElementById("fx-layer");
@@ -208,11 +312,14 @@ const praiseForm = document.getElementById("praise-form");
 const senderNameInput = document.getElementById("sender-name");
 const senderMessageInput = document.getElementById("sender-message");
 const praiseWallList = document.getElementById("praise-wall-list");
+const socialHubCards = document.querySelectorAll(".hub-card");
 
 // ==========================================================
 // STATE APLIKASI
 // ==========================================================
 let praiseCount = loadCount();
+let brewCount = loadNumber(STORAGE_KEYS.BREWS, 0);
+let unlockedTrophies = loadTrophies();
 let comboCount = 0;
 let hypePercent = 0;
 let currentCategory = "all";
@@ -223,7 +330,7 @@ let sfxEnabled = loadSfxSetting();
 let audioCtx = null;
 
 // ==========================================================
-// WEB AUDIO API RETRO UI SFX (TANPA FILE MP3 EKSTERNAL)
+// WEB AUDIO API RETRO UI SFX
 // ==========================================================
 function getAudioContext() {
   if (!audioCtx) {
@@ -245,7 +352,6 @@ function playClickSfx(combo = 1) {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
 
-  // Nada naik tipis tiap combo biar kerasa snappy ala UI game!
   const baseFreq = 340 + Math.min(combo, 12) * 32;
   osc.type = "triangle";
   osc.frequency.setValueAtTime(baseFreq, now);
@@ -260,12 +366,36 @@ function playClickSfx(combo = 1) {
   osc.stop(now + 0.12);
 }
 
+function playBrewSfx() {
+  if (!sfxEnabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const notesFreq = [523.25, 659.25, 783.99]; // C5 - E5 - G5 chime hangat
+  const now = ctx.currentTime;
+
+  notesFreq.forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now + i * 0.07);
+
+    gain.gain.setValueAtTime(0.09, now + i * 0.07);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.28);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now + i * 0.07);
+    osc.stop(now + i * 0.07 + 0.3);
+  });
+}
+
 function playAllOutSfx() {
   if (!sfxEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const chord = [440, 554.37, 659.25, 880]; // A major punchy chord
+  const chord = [440, 554.37, 659.25, 880];
   const now = ctx.currentTime;
 
   chord.forEach((freq, idx) => {
@@ -285,23 +415,33 @@ function playAllOutSfx() {
 }
 
 // ==========================================================
-// STORAGE (localStorage)
+// STORAGE HELPERS (localStorage)
 // ==========================================================
+function loadNumber(key, fallback = 0) {
+  try {
+    const val = Number(localStorage.getItem(key));
+    return Number.isFinite(val) && val >= 0 ? val : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function loadCount() {
   try {
-    // Migrasikan counter lama v1 jika ada biar pujian user gak hilang
-    const v2 = localStorage.getItem(STORAGE_KEYS.COUNT);
+    const v3 = localStorage.getItem(STORAGE_KEYS.COUNT);
+    const v2 = localStorage.getItem("arsene_praise_count_v2");
     const v1 = localStorage.getItem("arsene_praise_count_v1");
-    const saved = Number(v2 !== null ? v2 : v1 || 0);
+    const raw = v3 !== null ? v3 : v2 !== null ? v2 : v1 || 0;
+    const saved = Number(raw);
     return Number.isFinite(saved) && saved >= 0 ? saved : 0;
   } catch {
     return 0;
   }
 }
 
-function saveCount(value) {
+function saveValue(key, value) {
   try {
-    localStorage.setItem(STORAGE_KEYS.COUNT, String(value));
+    localStorage.setItem(key, String(value));
   } catch {
     // Abaikan jika browser memblokir storage
   }
@@ -318,11 +458,13 @@ function loadNotes() {
   }
 }
 
-function saveNotes(list) {
+function loadTrophies() {
   try {
-    localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(list));
+    const raw = localStorage.getItem(STORAGE_KEYS.TROPHIES);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    // Abaikan jika storage diblokir
+    return [];
   }
 }
 
@@ -342,7 +484,59 @@ function updateSfxUI() {
 }
 
 // ==========================================================
-// LOGIKA PUJIAN, KATEGORI, COMBO & ALL-OUT PRAISE
+// TROPHY & TOAST SYSTEM
+// ==========================================================
+function renderTrophies() {
+  trophyListEl.innerHTML = "";
+  trophyCountEl.textContent = `${unlockedTrophies.length} / ${TROPHY_DEFS.length}`;
+
+  TROPHY_DEFS.forEach((trophy) => {
+    const pill = document.createElement("span");
+    const isUnlocked = unlockedTrophies.includes(trophy.id);
+    pill.className = `trophy-pill ${isUnlocked ? "unlocked" : ""}`;
+    pill.textContent = trophy.label;
+    pill.title = `${trophy.desc} (${isUnlocked ? "Unlocked!" : "Belum terbuka"})`;
+    trophyListEl.appendChild(pill);
+  });
+}
+
+function showToast(kicker, title) {
+  const toast = document.createElement("div");
+  toast.className = "p5-toast";
+
+  const k = document.createElement("div");
+  k.className = "p5-toast-kicker";
+  k.textContent = kicker;
+
+  const t = document.createElement("div");
+  t.className = "p5-toast-title";
+  t.textContent = title;
+
+  toast.appendChild(k);
+  toast.appendChild(t);
+  toastContainer.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateX(30px) skewX(-6deg)";
+    toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+    setTimeout(() => toast.remove(), 260);
+  }, 3200);
+}
+
+function unlockTrophy(trophyId) {
+  if (unlockedTrophies.includes(trophyId)) return;
+  const def = TROPHY_DEFS.find((t) => t.id === trophyId);
+  if (!def) return;
+
+  unlockedTrophies.push(trophyId);
+  saveValue(STORAGE_KEYS.TROPHIES, JSON.stringify(unlockedTrophies));
+  renderTrophies();
+  showToast("★ TROPHY UNLOCKED!", `${def.label} — ${def.desc}`);
+}
+
+// ==========================================================
+// LOGIKA PUJIAN, KATEGORI, COMBO, KOPI & ALL-OUT PRAISE
 // ==========================================================
 function getPoolByCategory(category = currentCategory) {
   if (category === "all") return PRAISE_LIST;
@@ -363,6 +557,7 @@ function getRandomPraise(category = currentCategory) {
 function updateRankUI() {
   navPraiseCount.textContent = praiseCount;
   totalPraiseCount.textContent = praiseCount;
+  brewCountEl.textContent = brewCount;
 
   let currentRank = FAN_RANKS[0];
   let nextRank = null;
@@ -397,15 +592,16 @@ function updateHypeUI() {
   }
 }
 
-function spawnFloatingFx(x, y, customText) {
-  const pool = FX_WORDS_BY_CATEGORY[currentCategory] || FX_WORDS_BY_CATEGORY.all;
+function spawnFloatingFx(x, y, customText, categoryOverride) {
+  const cat = categoryOverride || currentCategory;
+  const pool = FX_WORDS_BY_CATEGORY[cat] || FX_WORDS_BY_CATEGORY.all;
   const word = customText || pool[Math.floor(Math.random() * pool.length)];
 
   const el = document.createElement("div");
   el.className = "fx-pop";
   el.textContent = word;
 
-  const offsetX = (Math.random() - 0.5) * 80;
+  const offsetX = (Math.random() - 0.5) * 85;
   el.style.left = `${x + offsetX}px`;
   el.style.top = `${y - 12}px`;
 
@@ -415,14 +611,19 @@ function spawnFloatingFx(x, y, customText) {
 
 function triggerPraise(event) {
   praiseCount += 1;
-  saveCount(praiseCount);
+  saveValue(STORAGE_KEYS.COUNT, praiseCount);
   updateRankUI();
+  unlockTrophy("first_glaze");
 
   comboCount += 1;
   comboBadgeEl.textContent = `COMBO x${comboCount}`;
   comboBadgeEl.classList.remove("pop");
   void comboBadgeEl.offsetWidth;
   comboBadgeEl.classList.add("pop");
+
+  if (comboCount >= 10) {
+    unlockTrophy("combo_10");
+  }
 
   playClickSfx(comboCount);
 
@@ -449,16 +650,47 @@ function triggerPraise(event) {
   spawnFloatingFx(clickX, clickY);
 }
 
+function triggerKajenanBrew(event) {
+  brewCount += 1;
+  praiseCount += 3;
+  saveValue(STORAGE_KEYS.BREWS, brewCount);
+  saveValue(STORAGE_KEYS.COUNT, praiseCount);
+  updateRankUI();
+  unlockTrophy("kajenan");
+
+  hypePercent = Math.min(100, hypePercent + 50);
+  updateHypeUI();
+
+  // Tampilkan kalimat kopi spesial di Mesin Pujian & Widget Kajenan
+  const coffeePraise = getRandomPraise("kopi");
+  praiseQuoteEl.textContent = `"${coffeePraise.text}"`;
+  praiseTagEl.textContent = coffeePraise.author;
+
+  const menuText = KAJENAN_MENU[Math.floor(Math.random() * KAJENAN_MENU.length)];
+  brewStatusEl.textContent = "SP PULIH +100! ★";
+  brewLogEl.textContent = menuText;
+
+  coffeeCupAnim.classList.remove("brew-bounce");
+  void coffeeCupAnim.offsetWidth;
+  coffeeCupAnim.classList.add("brew-bounce");
+
+  playBrewSfx();
+
+  const clickX = event && event.clientX ? event.clientX : window.innerWidth / 2;
+  const clickY = event && event.clientY ? event.clientY : window.innerHeight / 2;
+  spawnFloatingFx(clickX, clickY, "☕ SP +100! KAJENAN!", "kopi");
+}
+
 function openAllOutPraise() {
   const chosen = getRandomPraise("all");
   allOutQuoteEl.textContent = `"${chosen.text}"`;
   allOutOverlay.classList.remove("hidden");
 
   playAllOutSfx();
+  unlockTrophy("all_out");
 
-  // Bonus +5 pujian karena berhasil trigger All-Out Praise!
   praiseCount += 5;
-  saveCount(praiseCount);
+  saveValue(STORAGE_KEYS.COUNT, praiseCount);
   updateRankUI();
 
   hypePercent = 0;
@@ -467,32 +699,6 @@ function openAllOutPraise() {
 
 function closeAllOutPraise() {
   allOutOverlay.classList.add("hidden");
-}
-
-// ==========================================================
-// CLIPBOARD HELPER & DISCORD MENTION
-// ==========================================================
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const temp = document.createElement("textarea");
-    temp.value = text;
-    document.body.appendChild(temp);
-    temp.select();
-    document.execCommand("copy");
-    temp.remove();
-    return true;
-  }
-}
-
-function showTemporaryFeedback(element, message) {
-  element.textContent = message;
-  clearTimeout(element._timer);
-  element._timer = setTimeout(() => {
-    element.textContent = "";
-  }, 3400);
 }
 
 // ==========================================================
@@ -552,12 +758,13 @@ function handleNoteSubmit(event) {
     notes = notes.slice(0, 30);
   }
 
-  saveNotes(notes);
+  saveValue(STORAGE_KEYS.NOTES, JSON.stringify(notes));
   renderNotes();
 
   praiseCount += 1;
-  saveCount(praiseCount);
+  saveValue(STORAGE_KEYS.COUNT, praiseCount);
   updateRankUI();
+  unlockTrophy("supporter");
   playClickSfx(5);
 
   praiseForm.reset();
@@ -565,9 +772,9 @@ function handleNoteSubmit(event) {
 }
 
 // ==========================================================
-// EFEK 3D TILT RINGAN UNTUK PORTRAIT & CALLING CARD
+// EFEK 3D TILT, SCROLL PROGRESS & SCROLL REVEAL
 // ==========================================================
-function attachTiltEffect(elementId, maxTilt = 9) {
+function attachTiltEffect(elementId, maxTilt = 8) {
   const el = document.getElementById(elementId);
   if (!el) return;
 
@@ -585,9 +792,13 @@ function attachTiltEffect(elementId, maxTilt = 9) {
   });
 }
 
-// ==========================================================
-// SCROLL REVEAL (IntersectionObserver)
-// ==========================================================
+function updateScrollProgress() {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  scrollProgressEl.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+}
+
 function initScrollReveal() {
   const sections = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
@@ -604,7 +815,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
 
   sections.forEach((sec) => observer.observe(sec));
@@ -625,7 +836,6 @@ catTabs.forEach((tab) => {
 
     praiseCategoryBadge.textContent = CATEGORY_LABELS[currentCategory] || CATEGORY_LABELS.all;
 
-    // Langsung tampilkan contoh pujian dari kategori yang baru dipilih
     const item = getRandomPraise(currentCategory);
     praiseQuoteEl.textContent = `"${item.text}"`;
     praiseTagEl.textContent = item.author;
@@ -640,6 +850,9 @@ heroPraiseBtn.addEventListener("click", (event) => {
   document.getElementById("mesin-pujian").scrollIntoView({ behavior: "smooth" });
 });
 
+quickBrewBtn.addEventListener("click", triggerKajenanBrew);
+kajenanBrewBtn.addEventListener("click", triggerKajenanBrew);
+
 allOutTriggerBtn.addEventListener("click", openAllOutPraise);
 closeAllOutBtn.addEventListener("click", closeAllOutPraise);
 
@@ -649,75 +862,44 @@ allOutOverlay.addEventListener("click", (event) => {
   }
 });
 
-// Copy pujian + mention Discord Arsene dari Mesin Pujian
-copyMentionBtn.addEventListener("click", async () => {
-  const text = `${ARSENE_MENTION} ${praiseQuoteEl.textContent} ★`;
-  await copyText(text);
-  playClickSfx(4);
-  showTemporaryFeedback(
-    copyFeedbackEl,
-    "Berhasil di-copy dengan tag Discord Arsene! Tinggal Ctrl+V di server."
-  );
-});
-
-// Copy dari overlay All-Out Praise
-allOutCopyDiscordBtn.addEventListener("click", async () => {
-  const text = `${ARSENE_MENTION} ★ ALL-OUT PRAISE ★ ${allOutQuoteEl.textContent}`;
-  await copyText(text);
-  playClickSfx(6);
-  allOutCopyDiscordBtn.querySelector("span").textContent = "✅ COPIED! PASTE KE DISCORD";
-  setTimeout(() => {
-    allOutCopyDiscordBtn.querySelector("span").textContent = "📋 COPY + TAG ARSENE DI DISCORD";
-  }, 2400);
-});
-
-// Section Discord Direct Praise buttons
-copyRawMentionBtn.addEventListener("click", async () => {
-  await copyText(ARSENE_MENTION);
-  playClickSfx(3);
-  showTemporaryFeedback(
-    discordFeedbackEl,
-    `Tag ${ARSENE_MENTION} berhasil di-copy! Paste di Discord biar Arsene langsung ke-mention.`
-  );
-});
-
-copyQuickGlazeBtn.addEventListener("click", async () => {
-  const randomItem = getRandomPraise("all");
-  const text = `${ARSENE_MENTION} "${randomItem.text}" ★`;
-  await copyText(text);
-  playClickSfx(5);
-  showTemporaryFeedback(
-    discordFeedbackEl,
-    `Pujian random + tag Arsene berhasil di-copy! Langsung paste di Discord sekarang.`
-  );
+// Buka trophy True Supporter saat klik kartu sosial Arsene
+socialHubCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    unlockTrophy("supporter");
+    playClickSfx(4);
+  });
 });
 
 // Toggle SFX
 sfxToggleBtn.addEventListener("click", () => {
   sfxEnabled = !sfxEnabled;
-  try {
-    localStorage.setItem(STORAGE_KEYS.SFX, String(sfxEnabled));
-  } catch {
-    // Abaikan
-  }
+  saveValue(STORAGE_KEYS.SFX, sfxEnabled);
   updateSfxUI();
   if (sfxEnabled) playClickSfx(3);
 });
 
-// Reset Counter
+// Reset Progress Lokal
 resetPraiseBtn.addEventListener("click", () => {
-  if (confirm("Yakin mau reset counter pujian di browser ini ke 0?")) {
+  if (confirm("Yakin mau reset counter, cangkir kopi, & trophy di browser ini?")) {
     praiseCount = 0;
+    brewCount = 0;
     comboCount = 0;
     hypePercent = 0;
-    saveCount(0);
+    unlockedTrophies = [];
+
+    saveValue(STORAGE_KEYS.COUNT, 0);
+    saveValue(STORAGE_KEYS.BREWS, 0);
+    saveValue(STORAGE_KEYS.TROPHIES, "[]");
+
     comboBadgeEl.textContent = "COMBO x0";
     updateRankUI();
     updateHypeUI();
+    renderTrophies();
   }
 });
 
 praiseForm.addEventListener("submit", handleNoteSubmit);
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
 
 // Keyboard shortcuts: Escape untuk tutup modal, Space untuk spam puji!
 document.addEventListener("keydown", (event) => {
@@ -741,7 +923,9 @@ document.addEventListener("keydown", (event) => {
 updateRankUI();
 updateHypeUI();
 updateSfxUI();
+renderTrophies();
 renderNotes();
+updateScrollProgress();
 attachTiltEffect("hero-tilt-card", 8);
 attachTiltEffect("calling-card-tilt", 6);
 initScrollReveal();
